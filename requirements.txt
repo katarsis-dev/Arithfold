@@ -1,0 +1,4 @@
+# Structured data dependencies; use the native GTK packages in docs/GUIDE.md.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+defusedxml==0.7.1

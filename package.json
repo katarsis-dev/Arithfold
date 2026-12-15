@@ -1,0 +1,26 @@
+{
+  "name": "arithfold-desktop",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "Zerolab",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "tsc --noEmit && vite build --outDir web-dist && node tools/notices.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9",
+    "vite": "^7"
+  }
+}

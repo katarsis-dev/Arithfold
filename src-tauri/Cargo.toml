@@ -1,0 +1,19 @@
+[package]
+license = "AGPL-3.0-only"
+authors = ["Zerolab"]
+name = "arithfold"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = {version="2", features= [] }
+
+[dependencies]
+tauri = {version="2", features= [] }
+arithfold-core = {path="../core"}
+serde_json = "1"
+rfd = "0.15"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

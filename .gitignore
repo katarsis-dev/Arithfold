@@ -1,0 +1,61 @@
+# Local tooling and temporary test workspaces
+.local/
+/.freebuff/
+/tmp????????/
+
+# Python reference implementation
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Rust, Tauri and frontend build output (keep lockfiles)
+/target/
+node_modules/
+/web-dist/
+/src-tauri/gen/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Local projects, SQLite sidecars, licenses and backups
+*.af
+*.af-journal
+*.af-wal
+*.af-shm
+*.afkey
+*.aflicense
+*.afbackup
+*.afbackup.partial
+*.sqlite
+*.sqlite3
+*.sqlite*-journal
+*.sqlite*-wal
+*.sqlite*-shm
+
+# Environment overrides and private signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.p12
+*.pfx
+
+# Editor, OS and runtime noise
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# Original design archive, not the app's extracted assets
+/Arithfold_Logo_Kit(1).zip
