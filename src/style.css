@@ -2973,7 +2973,8 @@ pre::-webkit-scrollbar-thumb,
 }
 
 .sidebar .nav-item:disabled {
-  opacity: 0.4;
+  color: #94a3a5;
+  opacity: 1;
 }
 
 .sidebar .nav-parent > .nav-icon:last-child {
