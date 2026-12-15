@@ -14,14 +14,6 @@ Arithfold is an offline desktop application for reconciling bank statements, led
 
 These are implemented workflows, not a claim of full PRD acceptance. See [current evidence](docs/reports/PROGRESS.md) and the [user guide](docs/GUIDE.md).
 
-## Screenshots
-
-Synthetic development build:
-
-![Arithfold bank reconciliation and statement balances](docs/screenshots/tauri-bank.png)
-
-![Arithfold records, review queue and source evidence](docs/screenshots/tauri-records.png)
-
 ## Install and run from source
 
 Start with the complete source snapshot, including the lockfiles and `docs/licenses/`. Install Git, stable Rust with Cargo, Node.js 22.12+ with npm (the locked Vite also accepts Node 20.19.x), and the [Tauri v2 platform prerequisites](https://v2.tauri.app/start/prerequisites/). The local Tauri CLI is locked in npm; a global CLI is unnecessary.
