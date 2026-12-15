@@ -12,7 +12,15 @@ Arithfold is an offline desktop application for reconciling bank statements, led
 - **Check decisions:** compare a candidate rule against a frozen run without changing the ledger. Optional reviewed bank labels support error comparisons. Reverse confirmed allocations with linked compensating entries rather than rewriting the original.
 - **Close and recover:** freeze a period snapshot, export CSV, XLSX or PDF, inspect history and restore a verified backup as a separate project. A close preserves unresolved balances; it does not certify that the accounts agree.
 
-These are implemented workflows, not a claim of full PRD acceptance. See [current evidence](docs/PROGRESS.md) and the [user guide](docs/GUIDE.md).
+These are implemented workflows, not a claim of full PRD acceptance. See [current evidence](docs/reports/PROGRESS.md) and the [user guide](docs/GUIDE.md).
+
+## Screenshots
+
+Synthetic development build:
+
+![Arithfold bank reconciliation and statement balances](docs/screenshots/tauri-bank.png)
+
+![Arithfold records, review queue and source evidence](docs/screenshots/tauri-records.png)
 
 ## Install and run from source
 
@@ -52,8 +60,9 @@ Projects reside in the application's local data directory. Source data, backups 
 | `src/` | React and TypeScript interface bundled by Vite. Monetary values cross IPC as decimal strings, not floating-point numbers. |
 | `tools/` | Notice generation, migration tests and isolated visual regression driver. |
 | `issuer/` | Separate offline update signer. Not a desktop dependency or a product licensing service. |
+| `legacy/python/` | Historical Python reference implementation, scripts and tests. Not shipped or required by the desktop build. |
 
-SQLite is the authoritative local store. `arithfold/`, Python scripts and Python tests are historical reference material, not the shipping application, dependencies or proof of Rust correctness. Linux uses Tauri's system webview, not the legacy Python/GTK UI.
+SQLite is the authoritative local store. The former `arithfold/` package, Python scripts and Python tests are retained under `legacy/python/` as historical reference material, not as the shipping application, dependencies or proof of Rust correctness. Linux uses Tauri's system webview, not the legacy Python/GTK UI.
 
 ## Verification
 
@@ -67,11 +76,11 @@ node --test tools/notices.test.mjs tools/oss.test.mjs
 npm run build
 ```
 
-The migration checkpoint passed 62 Rust tests and three Node tests. Linux debug smoke tests exercised project creation without credentials, bank and receivables workflows in light and dark themes. Earlier in-repository synthetic tests covered 1,000 grouped cases. These are not independent quality estimates, accessibility certification or cross-platform acceptance.
+The migration checkpoint passed 62 Rust tests and three Node tests. Linux debug smoke tests exercised project creation without credentials, bank and receivables workflows in light and dark themes. Earlier in-repository synthetic tests covered 1,000 grouped cases. These are not independent quality estimates, accessibility certification or cross-platform acceptance. Historical Python reference tests remain under `legacy/python/tests/` and are not part of the desktop build verification.
 
 ## Roadmap and limitations
 
-The [V1.2 PRD](Arithfold_PRD_v1.2.md) remains the product specification. The open-source decision supersedes FR37 product licensing and proprietary purchase/EULA prerequisites wherever referenced, including FR42. Update authenticity, privacy, support, redistribution obligations, financial invariants and quality gates remain in scope. Historical licensing language is not a runtime requirement.
+The [V1.2 PRD](docs/prd/Arithfold_PRD_v1.2.md) remains the product specification. The open-source decision supersedes FR37 product licensing and proprietary purchase/EULA prerequisites wherever referenced, including FR42. Update authenticity, privacy, support, redistribution obligations, financial invariants and quality gates remain in scope. Historical licensing language is not a runtime requirement.
 
 | Milestone | Current position and remaining work |
 | --- | --- |
@@ -82,7 +91,7 @@ The [V1.2 PRD](Arithfold_PRD_v1.2.md) remains the product specification. The ope
 
 ## Contributing and licensing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. See [AUTHORS.md](AUTHORS.md) for attribution and the [dependency audit](docs/OSS-AUDIT.md) for redistribution obligations and release checks.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. See [AUTHORS.md](AUTHORS.md) for attribution and the [dependency audit](docs/reports/OSS-AUDIT.md) for redistribution obligations and release checks.
 
 Arithfold source code is free software under the [GNU Affero General Public License, version 3 only](LICENSE), without warranty. Preserve applicable notices and provide corresponding source when distributing covered binaries. If you modify the program and users interact with that version remotely over a network, section 13 requires a prominent opportunity for those users to obtain its corresponding source at no charge. Third-party components retain their own terms. The license does not imply Zerolab endorsement of forks.
 

@@ -4,13 +4,13 @@
 
 ## State
 
-- Baseline: original desktop prototype.
-- Pass 1: design tokens and all screens.
-- Pass 2: command bar, workflow navigation, page composition.
-- Pass 3: task-oriented navigation and guidance.
-- Pass 4: sidebar shell, page tabs, drawers, modal wizard (uncommitted).
+- Baseline commit: `bdc4889`.
+- Pass 1: design tokens and all screens (`d1567c9`).
+- Pass 2: command bar, workflow navigation, page composition (`c2a89f2`).
+- Pass 3: task-oriented navigation and guidance (`abc894a`).
+- Pass 4: sidebar shell, page tabs, drawers, modal wizard.
 - Pass 5 (this one): exact sidebar composition, icons, project dropdown,
-  Overview, expandable groups, contextual Evidence (uncommitted).
+  Overview, expandable groups, contextual Evidence.
 - Next step: owner review. Known blocker: the read-only smoke driver still
   targets old navigation labels (see “Blocker”).
 
@@ -26,10 +26,10 @@ Editable, presentation only:
   `Reports.tsx`, `Replay.tsx`, `Flow.tsx`, `License.tsx`, `Guide.tsx`,
   `Combinations.tsx`, `Statements.tsx`.
 - `src/assets/*` — owner logo kit; `index.html` — meta and favicon only.
-- `docs/UIUX_PROGRESS.md` — this file.
+- `docs/reports/UIUX_PROGRESS.md` — this file.
 
-Read-only always: `src-tauri/**`, `core/**`, `arithfold/**`, `tests/**`,
-`tools/**`, `package.json`, `tsconfig.json`, `src-tauri/tauri.conf.json`,
+Read-only always: `src-tauri/**`, `core/**`, `legacy/python/**`, `tools/**`,
+`package.json`, `tsconfig.json`, `src-tauri/tauri.conf.json`,
 `web-dist/**`, other docs.
 
 ## Composition (this pass)

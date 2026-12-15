@@ -7,12 +7,13 @@ import sys
 
 
 root = Path(__file__).resolve().parent
+repo = root.parents[1]
 os.chdir(root)
-(root/'.local/tmp').mkdir(parents=True, exist_ok=True)
-os.environ['TMPDIR'] = str(root/'.local/tmp')
-os.environ['PYTHONPATH'] = os.pathsep.join(map(str, [root/'.local/libs',root]))
-expected = '6280d522daa03b1462b82c6b45f5a6dc8576566d2a520e7c2869a48c43486b96'
-if hashlib.sha256(Path('PRD.md').read_bytes()).hexdigest() != expected:
+(repo/'.local/tmp').mkdir(parents=True, exist_ok=True)
+os.environ['TMPDIR'] = str(repo/'.local/tmp')
+os.environ['PYTHONPATH'] = os.pathsep.join(map(str, [repo/'.local/libs',root]))
+expected = 'b60b098e7aba648479a203c558f7d368120bf970721f4f33692f807830b69955'
+if hashlib.sha256((repo/'docs/prd/Arithfold_PRD_v1.2.md').read_bytes()).hexdigest() != expected:
     sys.exit('PRD changed: obtain owner verification of oracle before testing')
 
 

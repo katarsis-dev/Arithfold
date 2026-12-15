@@ -6,7 +6,7 @@ You may identify the upstream project, preserve attribution and describe compati
 
 ## Permission to redistribute original artwork
 
-The brand artwork in `src/assets/symbol-dark.svg`, `src/assets/symbol-light.svg`, `src-tauri/icons/mark.svg`, `src-tauri/icons/icon.png` and `src-tauri/icons/icon.ico` is not offered under the source-code license. The screenshots `docs/tauri-bank.png` and `docs/tauri-records.png` also depict branding.
+The brand artwork in `src/assets/symbol-dark.svg`, `src/assets/symbol-light.svg`, `src-tauri/icons/mark.svg`, `src-tauri/icons/icon.png` and `src-tauri/icons/icon.ico` is not offered under the source-code license. The screenshots `docs/screenshots/tauri-bank.png` and `docs/screenshots/tauri-records.png` also depict branding.
 
 Zerolab authorizes redistribution of the original artwork as part of Arithfold, including its source tree, documentation and builds. Zerolab retains its trademark rights. This permission does not grant a general license to use the artwork separately, adapt it for another product or present a fork as an official Zerolab release.
 

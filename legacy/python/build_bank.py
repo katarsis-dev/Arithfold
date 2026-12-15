@@ -4,6 +4,7 @@ import hashlib
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[1]
 MODULES = ['__main__','desktop','domain','engine','extensions','ingest','project','reports','signing','simulation','grouped','purchase','documents','adaptive','templates']
 
 
@@ -12,7 +13,7 @@ def build(path: Path):
     for module in MODULES:
         key = f'arithfold/{module}.py'
         entries[key] = (ROOT/key).read_bytes()
-    libs = ROOT/'.local/libs'
+    libs = REPO/'.local/libs'
     for name in ('openpyxl','et_xmlfile','defusedxml'):
         if not (libs/name/'__init__.py').is_file():
             raise ValueError('Install requirements.txt into .local/libs first')
@@ -20,8 +21,8 @@ def build(path: Path):
             if item.is_symlink():
                 raise ValueError('Unexpected link')
             entries[item.relative_to(libs).as_posix()] = item.read_bytes()
-    entries['NOTICES.txt'] = (ROOT/'docs/NOTICES.txt').read_bytes()
-    entries['GUIDE.md'] = (ROOT/'docs/GUIDE.md').read_bytes()
+    entries['NOTICES.txt'] = (REPO/'docs/NOTICES.txt').read_bytes()
+    entries['GUIDE.md'] = (REPO/'docs/GUIDE.md').read_bytes()
     entries['requirements.txt'] = (ROOT/'requirements.txt').read_bytes()
     path.parent.mkdir(exist_ok=True, parents=True)
     with path.open('wb') as target:

@@ -3,7 +3,7 @@
 ## Project
 
 - The active user-assigned task takes precedence over the general development roadmap. Do not initiate or resume feature development without explicit user authorization.
-- Spec: `Arithfold_PRD_v1.2.md`. Read the sections relevant to the current task.
+- Spec: `docs/prd/Arithfold_PRD_v1.2.md`. Read the sections relevant to the current task.
 - Build the full V1: all applicable FR01-FR42 subject to the owner decisions below, M1 through M4, without waiting for approval between milestones.
 - Work in milestone order. Start the next one only after the applicable gates of the current one pass.
 - If a gate is BLOCKED by an external prerequisite (Windows runner, signing certificate, redistribution review, support contact, independent evaluator), record it, never mark it PASS, and continue all work that does not depend on it, including later milestones. The product is not release-ready while it stays blocked.
@@ -39,7 +39,7 @@
 
 - No binary floating point for money.
 - Never auto-confirm outside PRD §5.5.
-- Never edit golden expected results (PRD Appendix A, `tests/golden/`). If one looks wrong, report it and continue unaffected work.
+- Never edit golden expected results (PRD Appendix A, `legacy/python/tests/golden/`). If one looks wrong, report it and continue unaffected work.
 
 ## Testing
 
@@ -56,6 +56,6 @@
 
 ## Progress and completion
 
-- Keep `docs/PROGRESS.md` concise: FR, status, test evidence, decisions, blockers, next step. Resume from it and the current repo state.
+- Keep `docs/reports/PROGRESS.md` concise: FR, status, test evidence, decisions, blockers, next step. Resume from it and the current repo state.
 - If a session ends early, that is a checkpoint, not completion.
 - Finish when all acceptance criteria are met, or only verified external blockers remain. Report changes, verification evidence, remaining limitations and next action concisely.

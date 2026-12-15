@@ -3,7 +3,7 @@
 /.freebuff/
 /tmp????????/
 
-# Python reference implementation
+# Historical Python reference implementation (legacy/python)
 .venv/
 __pycache__/
 *.py[cod]
@@ -58,4 +58,9 @@ Desktop.ini
 *.log
 
 # Original design archive, not the app's extracted assets
-/Arithfold_Logo_Kit(1).zip
+/legacy/design/Arithfold_Logo_Kit(1).zip
+
+# Internal project instructions and product specification
+/AGENTS.md
+/Arithfold_PRD_v*.md
+/docs/prd/

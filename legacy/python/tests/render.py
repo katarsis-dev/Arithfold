@@ -19,6 +19,7 @@ with TemporaryDirectory() as d:
     Gtk.WidgetPaintable.new(w).snapshot(snap,w.get_width(),w.get_height())
     node=snap.to_node()
     texture=w.get_renderer().render_texture(node,None)
-    assert texture.save_to_png('.local/workspace.png')
+    repo=Path(__file__).resolve().parents[3]
+    assert texture.save_to_png(str(repo/'.local/workspace.png'))
     w.project.close()
     w.destroy()

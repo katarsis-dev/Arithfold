@@ -1,4 +1,4 @@
-//! Public membership and per-record capacity oracle from tests/group_quality.py.
+//! Public membership and per-record capacity oracle from legacy/python/tests/group_quality.py.
 //! Not independent holdout evidence, and not a unique edge assignment.
 use arithfold_core::studio::Studio;
 use serde_json::{json, Value};

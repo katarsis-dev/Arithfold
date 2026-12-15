@@ -1,4 +1,4 @@
-//! Public synthetic labels from tests/quality.py. Not an independent holdout.
+//! Public synthetic labels from legacy/python/tests/quality.py. Not an independent holdout.
 use arithfold_core::{money, studio::Studio};
 use serde_json::json;
 use std::{collections::BTreeMap, fmt::Write};

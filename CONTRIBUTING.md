@@ -6,7 +6,7 @@ By submitting a code contribution you confirm you have the right to provide it u
 
 ## Development
 
-1. Follow the [setup](README.md#install-and-run-from-source) and [locked build](docs/BUILD.md). Read the relevant [PRD](Arithfold_PRD_v1.2.md) section and the [open-source scope override](README.md#roadmap-and-limitations). Keep the Rust/Tauri/React/TypeScript/SQLite architecture. Python is historical reference only.
+1. Follow the [setup](README.md#install-and-run-from-source) and [locked build](docs/BUILD.md). Read the relevant [PRD](docs/prd/Arithfold_PRD_v1.2.md) section and the [open-source scope override](README.md#roadmap-and-limitations). Keep the Rust/Tauri/React/TypeScript/SQLite architecture. Python is historical reference only.
 2. Work on a focused branch. Start a bug fix with a failing synthetic regression. Preserve the golden expected results. Report disagreements rather than changing expected values to fit the implementation.
 3. Keep money exact, preserve record lineage and rollback, and never broaden automatic posting beyond PRD §5.5. Reversals must link compensating entries. Treat imported files as untrusted. Do not add network dependencies for reconciliation, credential gates or telemetry.
 4. Run the [verification commands](README.md#verification). For UI or IPC changes, exercise the native workflow with synthetic data. State the tested OS and any checks you could not run. Tests of the Python reference are not evidence for the Rust application.
