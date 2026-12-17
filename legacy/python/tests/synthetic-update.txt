@@ -1,1 +1,0 @@
-Synthetic update verification fixture only. Not executable.

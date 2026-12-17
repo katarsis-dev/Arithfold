@@ -1,28 +1,30 @@
-# Local tooling and temporary test workspaces
-.local/
+# Private workspace, reference implementation and internal planning
+/.local/
 /.freebuff/
-/tmp????????/
+/AGENTS.md
+/docs/prd/
+/docs/reports/
+/legacy/
 
-# Historical Python reference implementation (legacy/python)
-.venv/
+# Local Python tooling
+/.venv/
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
 .ruff_cache/
 .hypothesis/
 .coverage
 htmlcov/
-build/
-dist/
 
 # Rust, Tauri and frontend build output (keep lockfiles)
 /target/
+/src-tauri/target/
 node_modules/
 /web-dist/
 /src-tauri/gen/
 .vite/
 *.tsbuildinfo
-coverage/
+/coverage/
 
 # Local projects, SQLite sidecars, licenses and backups
 *.af
@@ -35,9 +37,12 @@ coverage/
 *.afbackup.partial
 *.sqlite
 *.sqlite3
-*.sqlite*-journal
-*.sqlite*-wal
-*.sqlite*-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 
 # Environment overrides and private signing material
 .env
@@ -56,11 +61,3 @@ coverage/
 Thumbs.db
 Desktop.ini
 *.log
-
-# Original design archive, not the app's extracted assets
-/legacy/design/Arithfold_Logo_Kit(1).zip
-
-# Internal project instructions and product specification
-/AGENTS.md
-/Arithfold_PRD_v*.md
-/docs/prd/

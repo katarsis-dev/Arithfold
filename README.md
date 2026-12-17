@@ -58,7 +58,7 @@ Core workflows run without a server, account, activation, trial, device binding,
 - **Test and audit decisions:** compare a candidate rule against a frozen run without changing the ledger. Optional reviewed bank labels support error comparisons. Reverse confirmed allocations with linked compensating entries rather than rewriting the original.
 - **Close, export, and recover:** freeze a period snapshot, export CSV, XLSX, or PDF, inspect history, and restore a verified backup as a separate project. A close preserves unresolved balances; it does not certify that the accounts agree.
 
-See [current evidence](docs/reports/PROGRESS.md) and the [user guide](docs/GUIDE.md).
+See the [user guide](docs/GUIDE.md) and [verification steps](#verification).
 
 ## Getting started
 
@@ -95,7 +95,7 @@ For live frontend development after dependency setup, run `npm run tauri -- dev`
 
 > **Development status: 0.1.0.** Arithfold is not production release-ready. There is no verified installer, supported production upgrade path, or production update trust root, and native Windows packaging and runtime behavior remain unverified. The implemented workflows above are not a claim of full PRD acceptance. Start with synthetic records and a disposable OS profile.
 
-The [V1.2 PRD](docs/prd/Arithfold_PRD_v1.2.md) remains the product specification. The open-source decision supersedes FR37 and proprietary purchase, licensing, and EULA prerequisites wherever referenced, including related FR42 terms. Update authenticity, privacy, support, redistribution obligations, financial invariants, and quality gates remain in scope; historical licensing language is not a runtime requirement.
+The roadmap below tracks the remaining work for V1. The open-source version has no purchase or activation requirements. Update verification, privacy, financial safeguards, and release checks remain in scope.
 
 | Milestone | Current position and remaining work |
 | --- | --- |
@@ -115,9 +115,8 @@ The [V1.2 PRD](docs/prd/Arithfold_PRD_v1.2.md) remains the product specification
 | `src/` | React and TypeScript interface bundled by Vite. Monetary values cross IPC as decimal strings, not floating-point numbers. |
 | `tools/` | Notice generation, migration tests, and isolated visual regression driver. |
 | `issuer/` | Separate offline update signer. Not a desktop dependency or a product licensing service. |
-| `legacy/python/` | Historical Python reference implementation, scripts, and tests. Not shipped or required by the desktop build. |
 
-SQLite is the authoritative local store. The former `arithfold/` package, Python scripts, and Python tests are retained under `legacy/python/` as historical reference material, not as the shipping application, required dependencies, or proof of Rust correctness. Linux uses Tauri's system webview, not the legacy Python/GTK UI.
+SQLite is the authoritative local store. Linux uses Tauri’s system webview. The desktop build does not require Python.
 
 ### Verification
 
@@ -131,22 +130,22 @@ cargo clippy --offline --locked --workspace --all-targets -- -D warnings
 node --test tools/notices.test.mjs tools/oss.test.mjs
 ```
 
-At the open-source migration checkpoint, 62 Rust tests across 27 suites, three Node tests, the TypeScript/Vite build, and Linux debug smoke paths for project creation without credentials plus bank and receivables workflows in light and dark themes passed. Earlier in-repository synthetic tests covered 1,000 grouped cases. These are not independent quality estimates, accessibility certification, or cross-platform acceptance. Historical Python reference tests remain under `legacy/python/tests/` and are not part of the desktop build verification.
+At the open-source migration checkpoint, 62 Rust tests across 27 suites, three Node tests, the TypeScript/Vite build, and Linux debug smoke paths for project creation without credentials plus bank and receivables workflows in light and dark themes passed. Earlier in-repository synthetic tests covered 1,000 grouped cases. These are not independent quality estimates, accessibility certification, or cross-platform acceptance.
 
 ## Contributing, security, and licensing
 
 ### Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. See [AUTHORS.md](AUTHORS.md) for attribution and the [dependency audit](docs/reports/OSS-AUDIT.md) for redistribution obligations and release checks. The Python tree under `legacy/python/` is historical reference material; tests of it are not evidence for the Rust application.
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before proposing changes. See [AUTHORS.md](docs/AUTHORS.md) for attribution and the [dependency audit](docs/DEPENDENCIES.md) for redistribution obligations and release checks.
 
 ### Security and privacy
 
-Report sensitive issues through GitHub Private Vulnerability Reporting as described in [SECURITY.md](SECURITY.md); do not post vulnerabilities, exploit details, signing material, or live financial data publicly. Projects, backups, and exports reside in the application's local data directory and can contain sensitive information. Arithfold does not promise encryption at rest or secure deletion; use OS access controls and encrypted storage, and verify backup restoration separately. Signed update verification requires a configured trusted public key; no production update key or installer has been approved.
+Report sensitive issues through GitHub Private Vulnerability Reporting as described in [SECURITY.md](.github/SECURITY.md); do not post vulnerabilities, exploit details, signing material, or live financial data publicly. Projects, backups, and exports reside in the application's local data directory and can contain sensitive information. Arithfold does not promise encryption at rest or secure deletion; use OS access controls and encrypted storage, and verify backup restoration separately. Signed update verification requires a configured trusted public key; no production update key or installer has been approved.
 
 ### License and branding
 
 Arithfold source code is free software under the [GNU Affero General Public License, version 3 only](LICENSE), without warranty. Preserve applicable notices and provide corresponding source when distributing covered binaries. If you modify the program and users interact with that version remotely over a network, section 13 requires a prominent opportunity for those users to obtain its corresponding source at no charge. Third-party components retain their own terms. The license does not imply Zerolab endorsement of forks.
 
-Zerolab permits redistribution of the original artwork as part of Arithfold and retains trademark rights. The code license does not grant rights to use the Arithfold or Zerolab marks. See [TRADEMARKS.md](TRADEMARKS.md).
+Zerolab permits redistribution of the original artwork as part of Arithfold and retains trademark rights. The code license does not grant rights to use the Arithfold or Zerolab marks. See [TRADEMARKS.md](docs/TRADEMARKS.md).
 
 <p align="center"><sub>Arithfold by Zerolab · <a href="https://aritfold.tech">aritfold.tech</a></sub></p>
