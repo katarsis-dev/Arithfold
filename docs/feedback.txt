@@ -1,0 +1,18 @@
+Arithfold feedback / Masukan untuk Arithfold
+
+Copy these questions into a message. This file does not send anything.
+Salin pertanyaan ini ke pesan. Berkas ini tidak mengirim apa pun.
+
+Use made-up examples only. No real names, account numbers, files or screenshots.
+Gunakan contoh fiktif. Jangan sertakan nama asli, nomor rekening, berkas, atau tangkapan layar.
+
+1. What were you trying to do? / Apa yang ingin kamu lakukan?
+
+2. What was confusing or missing? / Bagian mana yang membingungkan atau belum tersedia?
+
+3. What would make it easier? / Apa yang bisa mempermudah pekerjaanmu?
+
+4. Optional: app version and operating system. / Opsional: versi aplikasi dan sistem operasi.
+
+For security issues only / Khusus laporan keamanan:
+https://github.com/katarsis-dev/Arithfold/security/advisories/new

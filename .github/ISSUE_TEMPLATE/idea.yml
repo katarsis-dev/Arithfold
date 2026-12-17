@@ -1,0 +1,40 @@
+name: Suggest an improvement
+description: Share a workflow, a confusing step, or an idea. No technical details needed.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Use English or Bahasa Indonesia.
+        Never attach statements, invoices, project files, screenshots with personal data, or logs.
+        [Report security problems privately](https://github.com/katarsis-dev/Arithfold/security/advisories/new).
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What would you like to improve?
+      options:
+        - Accounting workflow
+        - Ease of use or accessibility
+        - Help or documentation
+        - New feature
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+      placeholder: I receive one payment for several invoices and want to see which ones are still open.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make this easier?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting
+      options:
+        - label: I have removed real financial data, personal details, and secrets.
+          required: true

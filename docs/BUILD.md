@@ -4,6 +4,8 @@ Change summary: Rust bank reconciliation, SQLite projects and verified backups, 
 
 ## Locked rebuild
 
+The [desktop workflow](../.github/workflows/desktop.yml) runs checks and a synthetic debug demo on Ubuntu and Windows. On `main` it also builds unsigned Debian and NSIS packages, logs SHA-256 hashes, and tests installation, launch and removal on disposable runners. It does not upload packages, sign, tag, or publish a release. A passing job does not verify clean offline installation or upgrades.
+
 Use a clean checkout. Record git rev-parse HEAD and git status --porcelain. Do not release from a dirty or uncommitted tree. Development toolchain exercised: rustc 1.100.1, Cargo 1.100.1, Node 26.15.0, npm 12.2.3. Install the Tauri 2 system prerequisites (Windows MSVC C++ tools, SDK and WebView2; Linux WebKitGTK 4.1 and package tools). Use native runners; Linux does not validate Windows.
 
 1. With network available to the builder, npm ci --no-audit --no-fund. Run cargo fetch --locked --target TARGET and cargo metadata --locked --format-version 1 --filter-platform TARGET for the native triple from rustc -vV. Cache Tauri bundler prerequisites separately. Never run setup downloads on an end user's behalf during reconciliation.

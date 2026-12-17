@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/katarsis-dev/Arithfold/security/advisories/new
+    about: Do not describe vulnerabilities in public issues.
+  - name: Try the demo
+    url: https://github.com/katarsis-dev/Arithfold/blob/main/docs/GUIDE.md
+    about: Follow the example without using real financial records.

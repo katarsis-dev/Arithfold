@@ -1,0 +1,123 @@
+name: Desktop checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            bundle: deb
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            bundle: nsis
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      TAURI_ENV_TARGET_TRIPLE: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install Linux prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb xauth xdotool
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup override set stable
+      - run: rustc -vV
+      - run: npm ci --no-audit --no-fund
+      - run: cargo fetch --locked --target ${{ matrix.target }}
+      - run: npm run build
+      - run: node --test tools/notices.test.mjs tools/oss.test.mjs
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --offline --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --offline --workspace
+      - run: cargo build --locked --offline -p arithfold
+      - name: Exercise demo in a disposable Linux profile
+        if: runner.os == 'Linux'
+        env:
+          ARITHFOLD_SMOKE: '1'
+          GDK_BACKEND: x11
+          XDG_DATA_HOME: ${{ runner.temp }}/data
+          XDG_CONFIG_HOME: ${{ runner.temp }}/config
+          XDG_CACHE_HOME: ${{ runner.temp }}/cache
+        run: timeout 120 xvfb-run -a -s '-screen 0 1366x768x24' target/debug/arithfold
+      - name: Exercise demo on the disposable Windows runner
+        if: runner.os == 'Windows'
+        timeout-minutes: 3
+        env:
+          ARITHFOLD_SMOKE: '1'
+        run: |
+          $app = Start-Process target/debug/arithfold.exe -PassThru -Wait
+          if ($app.ExitCode -ne 0) { throw "Demo exited with $($app.ExitCode)" }
+      # Test packaging on trusted main only. Never publish unsigned installers.
+      - name: Compile release binary
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: cargo build --release --locked --offline -p arithfold
+      - name: Build unsigned test package
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: npm exec --offline tauri -- bundle --bundles ${{ matrix.bundle }} --no-sign --ci
+      - name: Install and launch Debian package on the disposable runner
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && runner.os == 'Linux'
+        run: |
+          set -- target/release/bundle/deb/*.deb
+          test "$#" = 1
+          dpkg-deb --info "$1"
+          sha256sum "$1"
+          sudo apt-get install -y "./$1"
+          test -x /usr/bin/arithfold
+          export XDG_DATA_HOME="$RUNNER_TEMP/installed-data"
+          xvfb-run -a -s '-screen 0 1366x768x24' bash -ec '
+            /usr/bin/arithfold &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            for i in {1..30}; do
+              kill -0 "$pid"
+              if xdotool search --onlyvisible --all --pid "$pid" --name Arithfold; then exit 0; fi
+              sleep 1
+            done
+            exit 1'
+          sudo apt-get remove -y arithfold
+          test ! -e /usr/bin/arithfold
+      - name: Install and launch NSIS package on the disposable runner
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && runner.os == 'Windows'
+        timeout-minutes: 5
+        run: |
+          $files = @(Get-ChildItem target/release/bundle/nsis/*-setup.exe -File)
+          if ($files.Count -ne 1 -or $files[0].Length -eq 0) { throw 'Expected one NSIS installer' }
+          Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List
+          $install = Start-Process -FilePath $files[0].FullName -ArgumentList '/S' -PassThru -Wait
+          if ($install.ExitCode -ne 0) { throw "NSIS exited with $($install.ExitCode)" }
+          $dir = Join-Path $env:LOCALAPPDATA 'Arithfold'
+          $exe = Join-Path $dir 'arithfold.exe'
+          $app = Start-Process -FilePath $exe -PassThru
+          try {
+            for ($i = 0; $i -lt 30; $i++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw 'Installed app exited early' }
+              if ($app.MainWindowHandle -ne 0) { break }
+            }
+            if ($app.MainWindowHandle -eq 0) { throw 'No desktop window' }
+          } finally {
+            if (!$app.HasExited) { $null = $app.CloseMainWindow() }
+          }
+          if (!$app.WaitForExit(15000)) { throw 'App did not close' }
+          $remove = Start-Process -FilePath (Join-Path $dir 'uninstall.exe') -ArgumentList '/S' -Wait -PassThru
+          if ($remove.ExitCode -ne 0 -or (Test-Path $exe)) { throw 'Uninstall failed' }
+      - run: git diff --exit-code -- Cargo.lock package-lock.json

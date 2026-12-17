@@ -60,7 +60,9 @@ Core workflows run without a server, account, activation, trial, device binding,
 | **Partially implemented** | Invoice payments and credits, payout fees and refunds, currency conversions, grouped matching, rule composition, relationship graphs, and historical replay. |
 | **Not available yet** | PDF import and OCR, expense review, three-way matching of orders, receipts, and invoices, adaptive rule suggestions, and portable templates. |
 
-See the [user guide](docs/GUIDE.md) and [verification steps](#verification).
+**Want to try it?** There’s no public installer yet. If you already have a build, [try the demo](docs/GUIDE.md#six-record-walkthrough) without importing your own files. Otherwise, the instructions below are for building from source.
+
+**Have an idea?** [Suggest an improvement](https://github.com/katarsis-dev/Arithfold/issues/new?template=idea.yml) or [report a problem](https://github.com/katarsis-dev/Arithfold/issues/new?template=bug.yml) in English or Bahasa Indonesia. No GitHub account? Copy the [feedback questions](docs/feedback.txt) into a reply wherever you saw Arithfold shared. Use fictional examples only. [Report security issues privately](.github/SECURITY.md).
 
 ## Getting started
 

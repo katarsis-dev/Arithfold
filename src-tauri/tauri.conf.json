@@ -28,6 +28,9 @@
     "active": true,
     "targets": ["nsis", "deb"],
     "publisher": "Zerolab",
+    "category": "Finance",
+    "shortDescription": "Offline financial reconciliation (development preview)",
+    "longDescription": "Match bank statements against a ledger, review differences and export reports. Use synthetic data only in this preview.",
     "icon": ["icons/icon.png", "icons/icon.ico"],
     "windows": { "webviewInstallMode": { "type": "offlineInstaller" } }
   }

@@ -1,0 +1,35 @@
+name: Report a problem
+description: Tell us what went wrong using the demo or made-up data.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Use English or Bahasa Indonesia.
+        Never attach statements, invoices, project files, screenshots with personal data, or logs.
+        [Report security problems privately](https://github.com/katarsis-dev/Arithfold/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Arithfold version and operating system
+      placeholder: e.g. 0.1.0 on Windows 11, or unknown
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Describe the steps with the demo or invented examples.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting
+      options:
+        - label: I have removed real financial data, personal details, and secrets.
+          required: true

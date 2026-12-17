@@ -4,11 +4,17 @@ Development build for synthetic data. No posting, payments, fraud determination 
 
 ## Six-record walkthrough
 
-Manage projects → Open fresh demo creates a separate local example. In Records, check the two sides: B is bank and L is ledger. Go to Matching → Preview. Expect one automatic group, one review group and one unmatched item. Preview changes no balances.
+No spreadsheet needed. Try finding the transfer that appears in both the bank statement and the ledger.
 
-Choose Run reconciliation. Under Evidence, select Run groups → Show evidence. Expand the duplicate and compare source rows before making a decision. In Records the matched transfer now has 0.00 remaining. The other four records are still outstanding. A duplicate is not proof of wrongdoing.
+1. On **Projects**, choose **Open fresh demo** under **Demo projects**. If you already have a project open, use the project menu → **Manage projects** first. Each demo creates a separate example project.
+2. Go to **Records → Transactions**. Look for the bank entries (B) and ledger entries (L).
+3. Choose **Matching → Preview**. Expect one automatic group, one group for review and one unmatched item. Preview leaves balances alone.
+4. Select **Run reconciliation**. Under **Evidence → Run groups → Show evidence**, compare the duplicate entries. In **Records**, the matched transfer has 0.00 remaining. Four records are still open.
+5. In **Reports**, enter a reason such as “Demo”, choose **Finalize snapshot** and select **Outstanding only**. Save a CSV, XLSX or PDF under a new name. Finalizing records the open items; it does not resolve them.
 
-Open Reports. Enter a reason and finalize the period, then inspect the snapshot. Select Outstanding only and inspect again. Save a CSV, XLSX or PDF under a new name. Reopen with a reason if necessary; earlier snapshots remain available.
+For other examples, go back to **Projects**. Choose **Receivables demo** for invoices and payments or **Payout demo** for sales, fees and refunds.
+
+If you got stuck, tell us which step you reached and what you expected. [Copy the feedback questions](feedback.txt) or [open an issue](https://github.com/katarsis-dev/Arithfold/issues/new/choose). Do not share financial files or personal details.
 
 ## Supported formats
 
