@@ -52,11 +52,13 @@ Core workflows run without a server, account, activation, trial, device binding,
 
 ## Current capabilities
 
-- **Import and inspect:** map CSV, TSV, and XLSX columns, preview amounts, reuse mappings, quarantine invalid rows, and inspect source evidence. Record opening outstanding items separately from bank statement controls.
-- **Match and review:** preview or run versioned rules. Only eligible, unique, trusted exact bank matches can post automatically. Competing matches, approximate scores, grouped proposals, and incomplete searches are not permission to post. Review exceptions, inspect contributions, and trace amounts through a focused graph or table.
-- **Reconcile beyond one-to-one:** review partial payments, credits, split allocations, documented currency conversions, and payout sales, fees, refunds, and deposits. A missing fee is a discrepancy, not a fabricated transaction.
-- **Test and audit decisions:** compare a candidate rule against a frozen run without changing the ledger. Optional reviewed bank labels support error comparisons. Reverse confirmed allocations with linked compensating entries rather than rewriting the original.
-- **Close, export, and recover:** freeze a period snapshot, export CSV, XLSX, or PDF, inspect history, and restore a verified backup as a separate project. A close preserves unresolved balances; it does not certify that the accounts agree.
+**0.1.0 is a development preview, not a production release.** Use synthetic records to try it out.
+
+| Status | Features |
+| --- | --- |
+| **Working in the preview** | Import CSV, TSV, and XLSX files, match bank statements to ledgers, review exceptions, reverse decisions, and restore backups. Export reports as CSV, XLSX, or PDF. |
+| **Partially implemented** | Invoice payments and credits, payout fees and refunds, currency conversions, grouped matching, rule composition, relationship graphs, and historical replay. |
+| **Not available yet** | PDF import and OCR, expense review, three-way matching of orders, receipts, and invoices, adaptive rule suggestions, and portable templates. |
 
 See the [user guide](docs/GUIDE.md) and [verification steps](#verification).
 
@@ -93,16 +95,9 @@ For live frontend development after dependency setup, run `npm run tauri -- dev`
 
 ## Development roadmap and limitations
 
-> **Development status: 0.1.0.** Arithfold is not production release-ready. There is no verified installer, supported production upgrade path, or production update trust root, and native Windows packaging and runtime behavior remain unverified. The implemented workflows above are not a claim of full PRD acceptance. Start with synthetic records and a disposable OS profile.
-
-The roadmap below tracks the remaining work for V1. The open-source version has no purchase or activation requirements. Update verification, privacy, financial safeguards, and release checks remain in scope.
-
-| Milestone | Current position and remaining work |
-| --- | --- |
-| M1 · Bank reconciliation | Core workflow usable in development. Complete safety, recovery, independent quality, and Windows installation gates. |
-| M2 · Complex reconciliation | Receivables, payouts, FX, rule composition, graph, and replay are implemented in part. Complete bounded-search, graph accessibility, large-data, and replay acceptance. No global optimality claim. |
-| M3 · Additional workflows | Offline document extraction/OCR, expense review, purchase-order/receipt/invoice matching, adaptive suggestions with holdout monitoring, and portable templates are not delivered in the Rust app. |
-| M4 · Distribution | Verify end-to-end latency, memory, cancellation, accessibility, signed updates, clean offline Windows and Linux installs, upgrades, and rollback. Complete independent evaluation and release review. Binary release remains on hold separate from source publication. |
+- **Bank reconciliation:** complete independent accuracy and recovery testing. Only eligible, unique, trusted exact bank matches can post automatically.
+- **Complex workflows:** test larger datasets, improve keyboard access to the graph, and extend replay across workflows.
+- **Distribution:** Linux debug builds have been tested. Native Windows testing, verified installers for both platforms, signed production updates, upgrades, and rollback are still pending.
 
 ## Architecture and verification
 
@@ -130,7 +125,7 @@ cargo clippy --offline --locked --workspace --all-targets -- -D warnings
 node --test tools/notices.test.mjs tools/oss.test.mjs
 ```
 
-At the open-source migration checkpoint, 62 Rust tests across 27 suites, three Node tests, the TypeScript/Vite build, and Linux debug smoke paths for project creation without credentials plus bank and receivables workflows in light and dark themes passed. Earlier in-repository synthetic tests covered 1,000 grouped cases. These are not independent quality estimates, accessibility certification, or cross-platform acceptance.
+Local checks passed: 63 Rust tests across 27 suites, three Node tests, the frontend build, and a Linux desktop smoke test. These checks do not establish production readiness or independent matching accuracy.
 
 ## Contributing, security, and licensing
 
