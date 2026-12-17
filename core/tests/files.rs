@@ -35,6 +35,30 @@ fn workbook(formula: bool) -> Vec<u8> {
     z.finish().unwrap().into_inner()
 }
 #[test]
+fn workbook_with_symlink_is_rejected_before_preview_or_import() {
+    let dir = std::env::temp_dir().join(format!("af-linked-xlsx-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let s = Studio::new(&dir).unwrap();
+    let id = s.execute(json!({"op":"demo"})).unwrap();
+    let mut archive = zip::ZipWriter::new_append(Cursor::new(workbook(false))).unwrap();
+    archive
+        .add_symlink(
+            "alias",
+            "xl/workbook.xml",
+            zip::write::SimpleFileOptions::default(),
+        )
+        .unwrap();
+    let bytes = STANDARD.encode(archive.finish().unwrap().into_inner());
+    let view = || s.execute(json!({"op":"view","id":id})).unwrap();
+    let before = view();
+    for op in ["detect", "inspect", "import"] {
+        let error = s.execute(json!({"op":op,"name":"linked.xlsx","base64":bytes,"id":id,"sheet":"Ledger","side":"L","sign":1,"header":2})).unwrap_err();
+        assert!(error.to_string().contains("linked"), "{op}: {error}");
+    }
+    assert_eq!(view(), before);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+#[test]
 fn exact_workbook_and_legacy_tsv() {
     let dir = std::env::temp_dir().join(format!("af-files-{}", std::process::id()));
     std::fs::create_dir(&dir).unwrap();

@@ -34,12 +34,16 @@ fn workbook(input: &mut Input, v: &Value, cancel: &impl Fn() -> bool) -> Result<
         return Err("Too many workbook entries".into());
     }
     let mut total = 0u64;
+    let mut has_shared_strings = false;
     for i in 0..z.len() {
         let entry = z.by_index(i)?;
-        let name = entry.name().to_lowercase();
+        let name = entry.name()?;
+        has_shared_strings |= name == "xl/sharedStrings.xml";
+        let name = name.to_lowercase();
         total = total.saturating_add(entry.size());
         if total > 96 << 20
             || entry.enclosed_name().is_none()
+            || entry.is_symlink()
             || name.ends_with(".bin")
             || name.contains("externallinks/")
             || entry.encrypted()
@@ -85,7 +89,7 @@ fn workbook(input: &mut Input, v: &Value, cancel: &impl Fn() -> bool) -> Result<
         return Err("Not a worksheet".into());
     }
     let mut strings = vec![];
-    if z.file_names().any(|n| n == "xl/sharedStrings.xml") {
+    if has_shared_strings {
         let shared = xml(&mut z, "xl/sharedStrings.xml")?;
         strings = Document::parse(&shared)?
             .descendants()
